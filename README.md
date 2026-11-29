@@ -1,4 +1,4 @@
-# Evolui — Case Natura
+# eNatura — Case Natura
 
 Protótipo estático de orientação de desenvolvimento profissional, preparado para publicação exclusiva no GitHub Pages.
 
@@ -14,7 +14,7 @@ O workflow em `.github/workflows/pages.yml` publica automaticamente o conteúdo 
 
 1. No GitHub, abra **Settings → Pages**.
 2. Em **Build and deployment**, selecione **Deploy from a branch**? Não. Selecione **GitHub Actions** como fonte.
-3. Aguarde a execução do workflow **Publicar Evolui no GitHub Pages** na aba **Actions**.
+3. Aguarde a execução do workflow **Publicar eNatura no GitHub Pages** na aba **Actions**.
 4. O endereço do projeto será https://willrspaulino.github.io/natura/.
 
 ## Limitações importantes
