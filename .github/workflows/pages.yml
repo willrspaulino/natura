@@ -23,12 +23,11 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          import re
           html = Path('index.html').read_text(encoding='utf-8')
-          scripts = re.findall(r'<script[^>]*>([\\s\\S]*?)</script>', html)
-          if not scripts:
-              raise SystemExit('Nenhum script encontrado em index.html')
-          Path('/tmp/enatura.js').write_text('\\n'.join(scripts), encoding='utf-8')
+          if '<script>' not in html or '</script>' not in html:
+              raise SystemExit('Bloco JavaScript não encontrado em index.html')
+          script = html.split('<script>', 1)[1].split('</script>', 1)[0]
+          Path('/tmp/enatura.js').write_text(script, encoding='utf-8')
           PY
           node --check /tmp/enatura.js
       - name: Configurar Pages
