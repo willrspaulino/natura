@@ -1,4 +1,4 @@
-name: Publicar Evolui no GitHub Pages
+name: Publicar eNatura no GitHub Pages
 on:
   push:
     branches: [main]
