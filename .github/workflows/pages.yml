@@ -19,6 +19,18 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Validar JavaScript da aplicação
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path('index.html').read_text(encoding='utf-8')
+          scripts = re.findall(r'<script[^>]*>([\\s\\S]*?)</script>', html)
+          if not scripts:
+              raise SystemExit('Nenhum script encontrado em index.html')
+          Path('/tmp/enatura.js').write_text('\\n'.join(scripts), encoding='utf-8')
+          PY
+          node --check /tmp/enatura.js
       - name: Configurar Pages
         uses: actions/configure-pages@v5
       - name: Preparar site estático
