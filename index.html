@@ -29,7 +29,7 @@ people:[
 {id:'p3',name:'Aline Souza',role:'Coordenadora de campanhas',area:'Marketing',email:'aline@natura.demo',goal:'Liderar agendas de ESG, diversidade e impacto social.',horizon:'6 meses',hours:2,levels:{'Estratégia ESG':1,'Equidade e diversidade':2},plans:[]}
 ]};
 let db=load();let page='dashboard';let currentRecommendations=[];
-function load(){try{const x=JSON.parse(localStorage.getItem('evolui-natura-v1'));const data=x&&x.people?x:structuredClone(seed);data.courses=(data.courses||[]).map(c=>({...c,areas:Array.isArray(c.areas)&&c.areas.length?c.areas:(c.area?[c.area]:[])}));return data}catch{return structuredClone(seed)}}
+function load(){try{const x=JSON.parse(localStorage.getItem('evolui-natura-v1'));const data=x&&x.people?x:structuredClone(seed);data.areas=data.areas||[];seed.areas.forEach(a=>{if(!data.areas.some(v=>v.name===a.name))data.areas.push({...a})});data.courses=(data.courses||[]).map(c=>{const def=seed.courses.find(v=>v.id===c.id);const areas=Array.isArray(c.areas)&&c.areas.length?c.areas:(c.area&&seed.areas.some(a=>a.name===c.area)?[c.area]:(def?.areas||[]));return {...c,areas,area:areas[0]||c.area||''}});return data}catch{return structuredClone(seed)}}
 function save(){localStorage.setItem('evolui-natura-v1',JSON.stringify(db))}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function toast(s){const r=document.getElementById('toastroot');r.innerHTML='<div class="toast">'+esc(s)+'</div>';setTimeout(()=>r.innerHTML='',2600)}
