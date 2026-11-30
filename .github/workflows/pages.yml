@@ -1,4 +1,4 @@
-name: Publicar eNatura no GitHub Pages
+name: Publicar eNatura e eNatura Play no GitHub Pages
 on:
   push:
     branches: [main]
@@ -19,10 +19,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Validar JavaScript da aplicação
+      - name: Validar JavaScript das aplicações
         run: |
           test -f assets/js/app.js
+          test -f play/assets/js/play.js
           node --check assets/js/app.js
+          node --check play/assets/js/play.js
       - name: Configurar Pages
         uses: actions/configure-pages@v5
       - name: Preparar site estático
@@ -30,6 +32,7 @@ jobs:
           mkdir -p _site
           cp index.html _site/index.html
           cp -R assets _site/assets
+          cp -R play _site/play
           touch _site/.nojekyll
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
