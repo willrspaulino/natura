@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#263f30">
+  <meta name="description" content="eNatura Play — uma jornada de aprendizagem, conquistas e desenvolvimento contínuo.">
+  <title>eNatura Play | Sua jornada de evolução</title>
+  <link rel="stylesheet" href="assets/css/play.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="./" aria-label="eNatura Play — início">
+        <span class="brand-mark">e<span>+</span></span>
+        <span><strong>eNatura <b>Play</b></strong><small>Aprender • Evoluir • Compartilhar</small></span>
+      </a>
+      <div class="nav-caption">MINHA EXPERIÊNCIA</div>
+      <nav class="navigation" aria-label="Navegação principal">
+        <button class="nav-link active" data-page="home"><span class="nav-icon">⌂</span>Visão geral</button>
+        <button class="nav-link" data-page="missions"><span class="nav-icon">✦</span>Missões</button>
+        <button class="nav-link" data-page="achievements"><span class="nav-icon">✧</span>Conquistas</button>
+        <button class="nav-link" data-page="ranking"><span class="nav-icon">♧</span>Comunidade</button>
+      </nav>
+      <div class="nav-caption admin-caption">GESTÃO</div>
+      <nav class="navigation" aria-label="Gestão">
+        <button class="nav-link" data-page="admin"><span class="nav-icon">⚙</span>Gestão de missões</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="nature-note"><span>✿</span><p><strong>Cada passo conta.</strong><br>Seu desenvolvimento floresce com pequenas atitudes.</p></div>
+        <small>Protótipo demonstrativo • 2026</small>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+        <div class="breadcrumb">eNatura <span>/</span> <strong id="pageName">Visão geral</strong></div>
+        <div class="top-user"><div class="avatar">WR</div><div><strong>Willian Ribeiro</strong><small>Colaborador • Demonstração</small></div></div>
+      </header>
+      <section class="page-content" id="app" aria-live="polite"></section>
+      <footer class="footer">eNatura Play <span>•</span> Uma experiência de desenvolvimento contínuo</footer>
+    </main>
+  </div>
+  <div class="mobile-scrim" id="scrim"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="assets/js/play.js"></script>
+</body>
+</html>
